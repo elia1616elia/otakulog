@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Otaku Log</title>
+<title>MyPersonalList</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogle()"></script>
@@ -441,8 +441,8 @@
 <body>
 
 <header>
-  <h1>Otaku<span>Log</span></h1>
-  <div class="sub">La tua lista, il tuo sigillo</div>
+  <h1>MyPersonal<span>List</span></h1>
+  <div class="sub"></div>
 </header>
 
 <div class="tabs">
@@ -1089,7 +1089,7 @@ document.getElementById('exportBtn').addEventListener('click', ()=>{
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'otakulog_backup.json';
+  a.download = 'mypersonallist_backup.json';
   a.click();
   URL.revokeObjectURL(url);
   showToast('Backup scaricato');
