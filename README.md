@@ -1,1 +1,1 @@
-# MyPersonalList
+# OtakuLog
