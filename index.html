@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f2d7ca">
+<script>(function(){var t=localStorage.getItem("otakulog_theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
 <title>MyPersonalList</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -16,14 +18,38 @@
     --gold:#b6912a;
     --grey:#8c8477;
     --line: rgba(28,26,25,0.14);
+    --btn-bg:rgba(255,255,255,0.38); --btn-line:rgba(28,26,25,0.28); --ok:var(--ok);
+    --sky1:#f2d7ca; --sky2:#efe0d0; --sky3:#e8e4d6; --sky4:#e1e6dd;
+    --dots:rgba(28,26,25,0.06); --stars:none; --petal:#f2b5c3;
+    --sun:rgba(184,53,47,0.16); --sun1:rgba(184,53,47,0.07); --sun2:rgba(184,53,47,0.04); --glow:rgba(255,196,160,0.38);
+  }
+  html[data-theme="dark"]{
+    --ink:#ece6da; --paper:#1b1a2a; --paper-2:#272540; --vermillion:#e2594f; --gold:#dcb54c; --grey:#a39fb3;
+    --line:rgba(236,230,218,0.14); --btn-bg:rgba(255,255,255,0.07); --btn-line:rgba(236,230,218,0.3); --ok:#7fc47f;
+    --sky1:#15142b; --sky2:#1c1a3a; --sky3:#231f45; --sky4:#1a2640;
+    --dots:rgba(255,255,255,0.035); --petal:#c9a3d6;
+    --sun:rgba(244,226,170,0.2); --sun1:rgba(244,226,170,0.08); --sun2:rgba(244,226,170,0.04); --glow:rgba(244,226,170,0.13);
+    --stars:radial-gradient(1.5px 1.5px at 12% 7%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 47% 5%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 81% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 24%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 26%,#fff 50%,transparent 51%);
   }
   *{box-sizing:border-box;}
+  html{ background:var(--sky4); }
+  /* Sfondo: cielo (alba/notte) + montagne a strati + onde + petali */
+  html::before{ content:''; position:fixed; inset:0; z-index:-1;
+    background:var(--stars), radial-gradient(var(--dots) 1px, transparent 1px) 0 0/14px 14px, linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 32%,var(--sky3) 64%,var(--sky4) 100%); }
+  body::before{ content:''; position:fixed; left:0; right:0; bottom:0; height:40vh; z-index:-1; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20400%20200%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20fill=%27%239aa8c9%27%20fill-opacity=%270.38%27%20d=%27M0%20120L40%2090%2080%20110%20130%2055%20180%20105%20230%2080%20290%20115%20340%2085%20400%20110V200H0Z%27/%3E%3Cpath%20fill=%27%237388b3%27%20fill-opacity=%270.36%27%20d=%27M0%20150L60%20115%20110%20140%20170%20100%20230%20140%20300%20110%20360%20145%20400%20130V200H0Z%27/%3E%3Cpath%20fill=%27%23566c9b%27%20fill-opacity=%270.34%27%20d=%27M0%20180L50%20160%20120%20178%20200%20150%20280%20175%20350%20158%20400%20170V200H0Z%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat; }
+  html[data-theme="dark"] body::before{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20400%20200%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20fill=%27%233a4272%27%20fill-opacity=%270.6%27%20d=%27M0%20120L40%2090%2080%20110%20130%2055%20180%20105%20230%2080%20290%20115%20340%2085%20400%20110V200H0Z%27/%3E%3Cpath%20fill=%27%232d3460%27%20fill-opacity=%270.7%27%20d=%27M0%20150L60%20115%20110%20140%20170%20100%20230%20140%20300%20110%20360%20145%20400%20130V200H0Z%27/%3E%3Cpath%20fill=%27%23222850%27%20fill-opacity=%270.85%27%20d=%27M0%20180L50%20160%20120%20178%20200%20150%20280%20175%20350%20158%20400%20170V200H0Z%27/%3E%3C/svg%3E"); }
+  body::after{ content:''; position:fixed; left:0; right:0; bottom:0; height:30vh; z-index:-1; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2748%27%20height=%2724%27%20viewBox=%270%200%2048%2024%27%3E%3Cg%20fill=%27none%27%20stroke=%27%232f4366%27%20stroke-width=%271.2%27%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%2724%27/%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%2718%27/%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%2712%27/%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%276%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%2724%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%2718%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%2712%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%276%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%2724%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%2718%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%2712%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%276%27/%3E%3C/g%3E%3C/svg%3E") repeat; opacity:0.15;
+    -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 100%); mask-image:linear-gradient(to top,#000 0%,transparent 100%); }
+  html[data-theme="dark"] body::after{ background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2748%27%20height=%2724%27%20viewBox=%270%200%2048%2024%27%3E%3Cg%20fill=%27none%27%20stroke=%27%239db4e6%27%20stroke-width=%271.2%27%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%2724%27/%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%2718%27/%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%2712%27/%3E%3Ccircle%20cx=%2724%27%20cy=%2724%27%20r=%276%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%2724%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%2718%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%2712%27/%3E%3Ccircle%20cx=%270%27%20cy=%270%27%20r=%276%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%2724%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%2718%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%2712%27/%3E%3Ccircle%20cx=%2748%27%20cy=%270%27%20r=%276%27/%3E%3C/g%3E%3C/svg%3E"); opacity:0.12; }
+  .petals{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .petal{ position:absolute; top:-20px; background:var(--petal); border-radius:150% 0 150% 0; animation:fall linear infinite; will-change:transform; }
+  @keyframes fall{ 0%{transform:translate3d(0,-20px,0) rotate(0)} 50%{transform:translate3d(45px,55vh,0) rotate(200deg)} 100%{transform:translate3d(-25px,112vh,0) rotate(400deg)} }
+  @media (prefers-reduced-motion:reduce){ .petals{ display:none; } }
   body{
     margin:0;
-    background:var(--paper);
-    background-image:
-      radial-gradient(var(--line) 1px, transparent 1px);
-    background-size: 14px 14px;
+    background:transparent;
     color:var(--ink);
     font-family:'Noto Sans', sans-serif;
     min-height:100vh;
@@ -34,6 +60,9 @@
     text-align:center;
     position:relative;
   }
+  header::before{ content:''; position:absolute; left:50%; top:-40px; width:170px; height:170px; transform:translateX(-50%);
+    border-radius:50%; background:var(--sun); z-index:-1; pointer-events:none;
+    box-shadow:0 0 0 16px var(--sun1),0 0 0 38px var(--sun2),0 0 90px 36px var(--glow); }
   h1{
     font-family:'Zen Kaku Gothic New', sans-serif;
     font-weight:900;
@@ -51,16 +80,20 @@
   }
   .tabs{
     display:flex;
-    gap:8px;
-    justify-content:center;
-    margin:20px 16px 0;
+    gap:2px;
+    justify-content:space-between;
+    margin:20px 12px 0;
     border-bottom:1px solid var(--line);
+    overflow-x:auto;
+    scrollbar-width:none;
   }
+  .tabs::-webkit-scrollbar{ display:none; }
   .tab{
     font-family:'Zen Kaku Gothic New', sans-serif;
     font-weight:700;
-    font-size:0.92rem;
-    padding:10px 16px;
+    font-size:0.8rem;
+    padding:10px 6px;
+    white-space:nowrap;
     cursor:pointer;
     color:var(--grey);
     border-bottom:3px solid transparent;
@@ -73,9 +106,9 @@
   .tab-count{
     font-family:'JetBrains Mono', monospace;
     font-weight:400;
-    font-size:0.72rem;
+    font-size:0.66rem;
     color:var(--grey);
-    margin-left:3px;
+    margin-left:2px;
   }
   .tab.active .tab-count{ color:var(--vermillion); }
   .addbar{
@@ -332,7 +365,7 @@
     margin-top:16px;
     font-size:0.92rem;
     line-height:1.55;
-    color:#2a2724;
+    color:var(--ink);
   }
   .synopsis.none{ color:var(--grey); font-style:italic; }
   .notes-row{ margin-top:18px; }
@@ -389,20 +422,20 @@
     background:none;border:none;
   }
   .modal{ position:relative; }
-  footer{
+  .toolbar{
     display:flex;
+    flex-wrap:wrap;
     justify-content:center;
-    gap:14px;
-    margin-top:26px;
-    padding:0 20px;
+    gap:6px;
+    margin-top:16px;
   }
-  footer button{
-    background:none;
-    border:1px solid var(--line);
-    color:var(--grey);
+  .toolbar button{
+    background:var(--btn-bg);
+    border:1px solid var(--btn-line);
+    color:var(--ink);
     font-family:'JetBrains Mono';
     font-size:0.72rem;
-    padding:8px 14px;
+    padding:8px 10px;
     border-radius:20px;
     cursor:pointer;
   }
@@ -412,12 +445,13 @@
     font-family:'JetBrains Mono';
     font-size:0.7rem;
     color:var(--grey);
-    margin-top:10px;
+    margin-top:8px;
   }
-  .drive-status.connected{ color:#4a7c4a; }
-  #driveBtn.connected{
-    border-color:#4a7c4a;
-    color:#4a7c4a;
+  .drive-status:empty{ display:none; }
+  .drive-status.connected{ color:var(--ok); }
+  .toolbar #driveBtn.connected{
+    border-color:var(--ok);
+    color:var(--ok);
   }
   .toast{
     position:fixed;
@@ -436,13 +470,33 @@
     white-space:nowrap;
   }
   .toast.show{ opacity:1; }
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;}
+  .stat-box{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:10px 4px;text-align:center;}
+  .stat-num{font-family:'Zen Kaku Gothic New';font-weight:900;font-size:1.5rem;}
+  .stat-lbl{font-family:'JetBrains Mono';font-size:0.6rem;color:var(--grey);text-transform:uppercase;letter-spacing:.5px;}
+  .bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-family:'JetBrains Mono';font-size:0.75rem;}
+  .bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:var(--gold);}
+  .pick-item{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--paper-2);margin-top:8px;cursor:pointer;}
+  .pick-item img,.pick-noimg{width:44px;height:62px;object-fit:cover;border-radius:2px;background:var(--grey);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--paper);}
+  .pick-title{font-family:'Zen Kaku Gothic New';font-weight:700;font-size:0.95rem;}
+  .pick-meta{font-family:'JetBrains Mono';font-size:0.68rem;color:var(--grey);margin-top:2px;}
 </style>
 </head>
 <body>
+<div class="petals" id="petals" aria-hidden="true"></div>
 
 <header>
   <h1>MyPersonal<span>List</span></h1>
-  <div class="sub"></div>
+  <div class="sub">La tua lista, il tuo sigillo</div>
+  <div class="toolbar">
+    <button id="driveBtn">Accedi a Drive</button>
+    <button id="exportBtn">Esporta</button>
+    <button id="importBtn">Importa</button>
+    <button id="statsBtn" aria-label="Statistiche">📊</button>
+    <button id="themeBtn" aria-label="Cambia tema">🌙</button>
+  </div>
+  <div class="drive-status" id="driveStatus"></div>
 </header>
 
 <div class="tabs">
@@ -466,12 +520,6 @@
 
 <div class="list" id="list"></div>
 
-<footer>
-  <button id="driveBtn">Accedi con Google Drive</button>
-  <button id="exportBtn">Esporta backup</button>
-  <button id="importBtn">Importa backup</button>
-</footer>
-<div class="drive-status" id="driveStatus"></div>
 <input type="file" id="fileInput" accept="application/json">
 
 <div class="overlay" id="overlay">
@@ -515,29 +563,16 @@ function showToast(msg){
 }
 
 async function loadItems(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    items = raw ? JSON.parse(raw) : [];
-  }catch(e){
-    items = [];
-  }
+  try{ items = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); deleted = JSON.parse(localStorage.getItem('otakulog_deleted')||'{}'); }
+  catch(e){ items = []; deleted = {}; }
   render();
 }
 
-async function saveItems(){
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }catch(e){
-    showToast('Errore nel salvataggio locale');
-  }
-  if(gAccessToken){
-    try{
-      await driveUpload(JSON.stringify(items));
-    }catch(e){
-      // Silenzioso: il salvataggio locale è comunque riuscito
-    }
-  }
+function persistLocal(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); localStorage.setItem('otakulog_deleted', JSON.stringify(deleted)); }
+  catch(e){ showToast('Errore nel salvataggio locale'); }
 }
+async function saveItems(){ persistLocal(); pushToDrive(); }
 
 // ================= GOOGLE DRIVE SYNC =================
 const GOOGLE_CLIENT_ID = '926600368524-jbfgq5gjml2cbgqji1sc1r8pq7ugvkj7.apps.googleusercontent.com';
@@ -564,7 +599,7 @@ function initGoogle(){
   });
   document.getElementById('driveBtn').addEventListener('click', ()=>{
     if(gAccessToken){
-      showToast('Sei già connesso');
+      pushToDrive(true);
       return;
     }
     gTokenClient.requestAccessToken({ prompt: 'consent' });
@@ -574,7 +609,7 @@ function initGoogle(){
   // ma NON forza più un login automatico ad ogni apertura: lo fai tu,
   // solo quando vuoi davvero sincronizzare.
   if(localStorage.getItem('otakulog_drive_connected') === '1'){
-    setDriveUI(false, 'Backup Google Drive collegato in precedenza — premi per sincronizzare');
+    setDriveUI(false, 'Già collegato in passato: tocca Drive per sincronizzare');
   }
 }
 
@@ -582,12 +617,12 @@ function setDriveUI(connected, statusText){
   const btn = document.getElementById('driveBtn');
   const status = document.getElementById('driveStatus');
   if(connected){
-    btn.textContent = 'Connesso a Google Drive ✓';
+    btn.textContent = 'Drive connesso ✓';
     btn.classList.add('connected');
     status.textContent = statusText || 'I tuoi dati si sincronizzano automaticamente';
     status.classList.add('connected');
   } else {
-    btn.textContent = 'Accedi con Google Drive';
+    btn.textContent = 'Accedi a Drive';
     btn.classList.remove('connected');
     status.textContent = statusText || '';
     status.classList.remove('connected');
@@ -596,7 +631,10 @@ function setDriveUI(connected, statusText){
 
 async function driveFetch(url, options={}){
   options.headers = Object.assign({}, options.headers, { 'Authorization': 'Bearer ' + gAccessToken });
-  return fetch(url, options);
+  const res = await fetch(url, options);
+  if(res.status === 401){ const e = new Error('auth'); e.auth = true; throw e; }
+  if(!res.ok) throw new Error('http ' + res.status);
+  return res;
 }
 
 async function driveFindFile(){
@@ -615,63 +653,18 @@ async function driveDownload(fileId){
 
 async function driveUpload(content){
   if(gDriveFileId){
-    await driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${gDriveFileId}?uploadType=media`, {
-      method:'PATCH',
-      headers:{'Content-Type':'application/json'},
-      body: content
-    });
-  } else {
-    const boundary = 'otakulog_boundary_xyz';
-    const metadata = { name:'otakulog_data.json', parents:['appDataFolder'] };
-    const body =
-      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
-      `--${boundary}\r\nContent-Type: application/json\r\n\r\n${content}\r\n` +
-      `--${boundary}--`;
-    const res = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
-      method:'POST',
-      headers:{'Content-Type': `multipart/related; boundary=${boundary}`},
-      body
-    });
-    const data = await res.json();
-    gDriveFileId = data.id;
+    const res = await driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${gDriveFileId}?uploadType=media&fields=id,version`, { method:'PATCH', headers:{'Content-Type':'application/json'}, body: content });
+    return (await res.json()).version;
   }
+  const boundary = 'otakulog_boundary_xyz';
+  const metadata = { name:'otakulog_data.json', parents:['appDataFolder'] };
+  const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${content}\r\n--${boundary}--`;
+  const res = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,version', { method:'POST', headers:{'Content-Type': `multipart/related; boundary=${boundary}`}, body });
+  const d = await res.json(); gDriveFileId = d.id; return d.version;
 }
+async function driveVersion(id){ const r = await driveFetch(`https://www.googleapis.com/drive/v3/files/${id}?fields=version`); return (await r.json()).version; }
 
-async function syncFromDriveOnLogin(){
-  try{
-    const fileId = await driveFindFile();
-    if(fileId){
-      gDriveFileId = fileId;
-      const remoteText = await driveDownload(fileId);
-      const remoteItems = JSON.parse(remoteText);
-      const sameData = JSON.stringify(remoteItems) === JSON.stringify(items);
-
-      if(sameData){
-        // Già tutto allineato: nessun alert, sincronizzazione silenziosa.
-      } else if(Array.isArray(remoteItems) && remoteItems.length > 0){
-        const useRemote = confirm(
-          `Ho trovato un backup su Google Drive con ${remoteItems.length} titoli, diverso da quello che vedi ora su questo dispositivo (${items.length} titoli).\n\nOK = carica quello di Drive (sostituisce quello che vedi ora)\nAnnulla = tieni quello che vedi ora e lo carico su Drive`
-        );
-        if(useRemote){
-          items = remoteItems;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-          render();
-        } else {
-          await driveUpload(JSON.stringify(items));
-        }
-      } else {
-        await driveUpload(JSON.stringify(items));
-      }
-    } else {
-      await driveUpload(JSON.stringify(items));
-    }
-    setDriveUI(true);
-    showToast('Connesso a Google Drive');
-  }catch(e){
-    setDriveUI(true, 'Connesso, ma la sincronizzazione ha avuto un problema');
-    showToast('Errore nella sincronizzazione con Drive');
-  }
-}
+async function syncFromDriveOnLogin(){ await pushToDrive(true); }
 
 // --- AniList API search (anime/manga) ---
 // Sostituito Jikan/MyAnimeList: in Italia capita che alcuni servizi minori
@@ -686,65 +679,36 @@ async function aniListThrottle(){
 
 async function searchAniList(query, type){
   await aniListThrottle();
-  const gqlQuery = `
-    query ($search: String, $type: MediaType) {
-      Media(search: $search, type: $type) {
-        title { romaji english }
-        coverImage { large }
-        description
-      }
-    }
-  `;
-  const variables = { search: query, type: type === 'anime' ? 'ANIME' : 'MANGA' };
-  const res = await fetch('https://graphql.anilist.co', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ query: gqlQuery, variables })
-  });
+  const q = `query($s:String,$t:MediaType){Page(perPage:5){media(search:$s,type:$t,sort:SEARCH_MATCH){title{romaji english native}synonyms coverImage{large}description format startDate{year}}}}`;
+  const res = await fetch('https://graphql.anilist.co', { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({ query:q, variables:{ s:query, t:type==='anime'?'ANIME':'MANGA' } }) });
   if(!res.ok) throw new Error('network');
-  const json = await res.json();
-  const m = json.data && json.data.Media;
-  if(!m) return null;
-  const plain = m.description ? m.description.replace(/<[^>]+>/g, '') : '';
-  return {
-    cover: m.coverImage ? m.coverImage.large : '',
-    synopsis: plain,
-    matchedTitle: (m.title && (m.title.english || m.title.romaji)) || query
-  };
+  const j = await res.json();
+  return ((j.data && j.data.Page && j.data.Page.media) || []).map(m => ({
+    cover: m.coverImage ? m.coverImage.large : '', synopsis: (m.description||'').replace(/<[^>]+>/g,''),
+    matchedTitle: m.title.english || m.title.romaji || query,
+    alts: [m.title.english, m.title.romaji, m.title.native, ...(m.synonyms||[])].filter(Boolean),
+    meta: [m.format && m.format.replace('_',' '), m.startDate && m.startDate.year].filter(Boolean).join(' · ')
+  }));
 }
 
 // --- TVMaze API search (serie TV / cartoni) ---
 async function searchTVMaze(query){
-  const url = `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`;
-  const res = await fetch(url);
+  const res = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`);
   if(!res.ok) throw new Error('network');
-  const data = await res.json();
-  if(data && data.length > 0){
-    const d = data[0].show;
-    // TVMaze restituisce la trama con tag <p> html, la ripuliamo
-    const plain = d.summary ? d.summary.replace(/<[^>]+>/g, '') : '';
-    return {
-      cover: d.image ? (d.image.original || d.image.medium) : '',
-      synopsis: plain,
-      matchedTitle: d.name || query
-    };
-  }
-  return null;
+  return (await res.json()).slice(0,5).map(({show:d}) => ({
+    cover: d.image ? (d.image.original || d.image.medium) : '', synopsis: (d.summary||'').replace(/<[^>]+>/g,''),
+    matchedTitle: d.name || query, alts: [d.name], meta: [d.type, d.premiered && d.premiered.slice(0,4)].filter(Boolean).join(' · ')
+  }));
 }
 
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
 
-async function searchTitle(query, type){
-  const doSearch = () => type === 'tvshow' ? searchTVMaze(query) : searchAniList(query, type);
-  try{
-    return await doSearch();
-  }catch(e){
-    // Le API gratuite (Jikan/TVmaze) a volte hanno intoppi momentanei:
-    // riprovo una seconda volta dopo una breve pausa prima di arrendermi.
-    await sleep(900);
-    return await doSearch();
-  }
+async function searchCandidates(query, type){
+  const go = () => type === 'tvshow' ? searchTVMaze(query) : searchAniList(query, type);
+  try{ return await go(); }catch(e){ await sleep(900); return await go(); }
 }
+function normCmp(t){ return (t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''); }
+function pickBest(query, c){ if(c.length === 1) return c[0]; const k = normCmp(query); return c[0].alts.some(a => normCmp(a) === k) ? c[0] : null; }
 
 document.getElementById('addBtn').addEventListener('click', addItem);
 document.getElementById('titleInput').addEventListener('keydown', e=>{
@@ -761,57 +725,25 @@ function findDuplicate(title, type){
 }
 
 async function addItem(){
-  const input = document.getElementById('titleInput');
-  const btn = document.getElementById('addBtn');
-  const raw = input.value.trim();
-  if(!raw) return;
-  const type = currentTab; // 'anime' | 'manga' | 'tvshow'
-
-  const earlyDup = findDuplicate(raw, type);
-  if(earlyDup){
-    showToast(`"${earlyDup.title}" è già nella tua lista`);
-    openModal(earlyDup.id);
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Cerco...';
-
-  let meta = null;
-  try{
-    meta = await searchTitle(raw, type);
-  }catch(e){
-    meta = null;
-  }
-
-  if(meta){
-    const lateDup = findDuplicate(meta.matchedTitle, type);
-    if(lateDup){
-      btn.disabled = false;
-      btn.textContent = 'Aggiungi';
-      showToast(`"${lateDup.title}" è già nella tua lista`);
-      openModal(lateDup.id);
-      return;
-    }
-  }
-
-  const newItem = {
-    id: uid(),
-    title: meta ? meta.matchedTitle : raw,
-    type: type,
-    cover: meta ? meta.cover : '',
-    synopsis: meta ? meta.synopsis : '',
-    rating: 0,
-    note: '',
-    inProgress: false,
-    addedAt: Date.now()
-  };
-  items.unshift(newItem);
+  const input = document.getElementById('titleInput'), btn = document.getElementById('addBtn');
+  const raw = input.value.trim(); if(!raw) return;
+  const type = currentTab;
+  const dup = findDuplicate(raw, type);
+  if(dup){ showToast(`"${dup.title}" è già nella tua lista`); openModal(dup.id); return; }
+  btn.disabled = true; btn.textContent = 'Cerco...';
+  let c = []; try{ c = await searchCandidates(raw, type); }catch(e){}
+  btn.disabled = false; btn.textContent = 'Aggiungi';
+  if(!c.length) return finalizeAdd(raw, type, null);
+  const best = pickBest(raw, c);
+  if(best) return finalizeAdd(raw, type, best);
+  showPicker(raw, c, p => finalizeAdd(raw, type, p), () => finalizeAdd(raw, type, null), 'Nessuno di questi: salva solo il nome');
+}
+async function finalizeAdd(raw, type, meta){
+  if(meta){ const d = findDuplicate(meta.matchedTitle, type); if(d){ showToast(`"${d.title}" è già nella tua lista`); openModal(d.id); return; } }
+  const now = Date.now();
+  items.unshift({ id:uid(), title: meta ? meta.matchedTitle : raw, type, cover: meta ? meta.cover : '', synopsis: meta ? meta.synopsis : '', rating:0, note:'', inProgress:false, addedAt:now, updatedAt:now });
   await saveItems();
-
-  input.value = '';
-  btn.disabled = false;
-  btn.textContent = 'Aggiungi';
+  document.getElementById('titleInput').value = '';
   showToast(meta ? 'Trovato e salvato' : 'Salvato (nessuna info trovata)');
   render();
 }
@@ -992,10 +924,7 @@ function openModal(id){
     <div class="synopsis ${item.synopsis ? '' : 'none'}">
       ${item.synopsis ? escapeHtml(item.synopsis) : 'Nessuna trama trovata per questo titolo.'}
     </div>
-    ${!item.cover && !item.synopsis ? `
-    <div class="modal-actions" style="margin-top:12px;">
-      <button id="retryBtn">🔄 Cerca di nuovo copertina/trama</button>
-    </div>` : ''}
+    <div class="modal-actions" style="margin-top:12px;"><button id="retryBtn">🔄 ${item.cover || item.synopsis ? 'Non è quello giusto? Scegli un altro risultato' : 'Cerca copertina e trama'}</button></div>
     <div class="notes-row">
       <div class="notes-label">I TUOI APPUNTI</div>
       <textarea id="noteArea" placeholder="Es: dove ero arrivato, cosa mi è piaciuto, con chi l'ho visto...">${escapeHtml(item.note || '')}</textarea>
@@ -1012,38 +941,24 @@ function openModal(id){
   document.getElementById('doneBtn').addEventListener('click', closeModal);
 
   document.getElementById('progressCheck').addEventListener('change', async (e)=>{
-    item.inProgress = e.target.checked;
+    item.inProgress = e.target.checked; touch(item);
     await saveItems();
     render();
   });
 
-  const retryBtn = document.getElementById('retryBtn');
-  if(retryBtn){
-    retryBtn.addEventListener('click', async ()=>{
-      retryBtn.disabled = true;
-      retryBtn.textContent = 'Cerco...';
-      try{
-        const meta = await searchTitle(item.title, item.type);
-        if(meta){
-          item.cover = meta.cover;
-          item.synopsis = meta.synopsis;
-          await saveItems();
-          showToast('Trovato!');
-          openModal(id);
-          render();
-        } else {
-          showToast('Ancora nessuna info trovata per questo titolo');
-          retryBtn.disabled = false;
-          retryBtn.textContent = '🔄 Cerca di nuovo copertina/trama';
-        }
-      }catch(e){
-        showToast('Il servizio non risponde, riprova tra poco');
-        retryBtn.disabled = false;
-        retryBtn.textContent = '🔄 Cerca di nuovo copertina/trama';
-      }
-    });
-  }
+  document.getElementById('retryBtn').addEventListener('click', async (ev)=>{
+    ev.target.disabled = true; ev.target.textContent = 'Cerco...';
+    let c = []; try{ c = await searchCandidates(item.title, item.type); }catch(e){ showToast('Il servizio non risponde, riprova tra poco'); openModal(id); return; }
+    if(!c.length){ showToast('Nessun risultato trovato'); openModal(id); return; }
+    showPicker(item.title, c, async (p)=>{
+      const o = items.find(x => x.id !== item.id && x.type === item.type && normalizeTitle(x.title) === normalizeTitle(p.matchedTitle));
+      if(o){ showToast(`"${o.title}" è già nella tua lista`); openModal(id); return; }
+      item.title = p.matchedTitle; item.cover = p.cover; item.synopsis = p.synopsis; touch(item);
+      await saveItems(); showToast('Aggiornato'); openModal(id); render();
+    }, () => openModal(id), 'Annulla');
+  });
   document.getElementById('deleteBtn').addEventListener('click', async ()=>{
+    deleted[id] = Date.now();
     items = items.filter(i=>i.id !== id);
     await saveItems();
     closeModal();
@@ -1052,7 +967,7 @@ function openModal(id){
   document.querySelectorAll('#starBtns span').forEach(s=>{
     s.addEventListener('click', async ()=>{
       const n = parseInt(s.dataset.n);
-      item.rating = item.rating === n ? 0 : n; // click di nuovo sull'ultima stella per azzerare
+      item.rating = item.rating === n ? 0 : n; touch(item); // click di nuovo sull'ultima stella per azzerare
       await saveItems();
       openModal(id); // refresh
       render();
@@ -1064,7 +979,7 @@ function openModal(id){
   noteArea.addEventListener('input', ()=>{
     clearTimeout(noteTimer);
     noteTimer = setTimeout(async ()=>{
-      item.note = noteArea.value;
+      item.note = noteArea.value; touch(item);
       await saveItems();
       const savedEl = document.getElementById('notesSaved');
       if(savedEl){
@@ -1083,38 +998,108 @@ document.getElementById('overlay').addEventListener('click', e=>{
   if(e.target.id === 'overlay') closeModal();
 });
 
-// --- Export / Import (backup manuale, es. per OneDrive) ---
-document.getElementById('exportBtn').addEventListener('click', ()=>{
-  const blob = new Blob([JSON.stringify(items, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'mypersonallist_backup.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('Backup scaricato');
-});
-
-document.getElementById('importBtn').addEventListener('click', ()=>{
-  document.getElementById('fileInput').click();
-});
-document.getElementById('fileInput').addEventListener('change', async (e)=>{
-  const file = e.target.files[0];
-  if(!file) return;
-  try{
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    if(Array.isArray(parsed)){
-      items = parsed;
-      await saveItems();
-      render();
-      showToast('Backup importato');
-    } else {
-      showToast('File non valido');
-    }
-  }catch(err){
-    showToast('Errore nella lettura del file');
+// ===== SINCRONIZZAZIONE SICURA (unione per titolo, non sovrascrittura) =====
+let deleted = {}, gRemoteVersion = null, gPushing = false, gPushQueued = false, gForce = false;
+const ts = i => i.updatedAt || i.addedAt || 0;
+const touch = i => { i.updatedAt = Date.now(); };
+function normKey(t){ return (t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''); }
+function parseState(text){ const o = JSON.parse(text); return Array.isArray(o) ? {items:o, deleted:{}} : {items:o.items||[], deleted:o.deleted||{}}; }
+function serializeState(){ return JSON.stringify({version:2, items, deleted}); }
+function mergeInto(remote){
+  const before = new Set(items.map(i=>i.id)), dels = Object.assign({}, deleted);
+  for(const [id,t] of Object.entries(remote.deleted||{})) dels[id] = Math.max(dels[id]||0, t);
+  const map = new Map(items.map(i=>[i.id,i]));
+  for(const r of remote.items){ const l = map.get(r.id); if(!l) map.set(r.id, r); else if(ts(r) > ts(l)) Object.assign(l, r); }
+  for(const [id,t] of Object.entries(dels)){ const it = map.get(id); if(it){ if(ts(it) <= t) map.delete(id); else delete dels[id]; } }
+  const seen = new Map();
+  for(const it of [...map.values()].sort((a,b)=>ts(b)-ts(a))){
+    const k = it.type+'|'+normKey(it.title), w = seen.get(k);
+    if(!w){ seen.set(k,it); continue; }
+    if(!w.cover && it.cover){ w.cover = it.cover; w.synopsis = it.synopsis; }
+    if(!w.note && it.note) w.note = it.note;
+    map.delete(it.id); dels[it.id] = Date.now();
   }
+  const cutoff = Date.now() - 180*864e5; for(const id in dels) if(dels[id] < cutoff) delete dels[id];
+  const added = [...map.keys()].filter(id => !before.has(id)).length;
+  items.length = 0; items.push(...[...map.values()].sort((a,b)=>(a.addedAt||0)-(b.addedAt||0)));
+  deleted = dels; return added;
+}
+async function pushToDrive(force){
+  if(!gAccessToken) return;
+  if(force) gForce = true;
+  if(gPushing){ gPushQueued = true; return; }
+  gPushing = true;
+  try{
+    do{
+      gPushQueued = false;
+      if(!gDriveFileId) gDriveFileId = await driveFindFile();
+      let added = 0;
+      if(gDriveFileId && (gForce || (await driveVersion(gDriveFileId)) !== gRemoteVersion)){
+        added = mergeInto(parseState(await driveDownload(gDriveFileId))); persistLocal(); render();
+      }
+      const was = gForce; gForce = false;
+      gRemoteVersion = await driveUpload(serializeState());
+      setDriveUI(true, 'Sincronizzato ✓');
+      if(was) showToast(added ? `Sincronizzato · ${added} nuovi da Drive` : 'Sincronizzato');
+    }while(gPushQueued);
+  }catch(e){
+    if(e.auth){ gAccessToken = null; setDriveUI(false, 'Sessione Drive scaduta: tocca "Accedi a Drive" per ricollegarti'); }
+    else setDriveUI(true, 'Sincronizzazione non riuscita: riprovo al prossimo salvataggio');
+  }finally{ gPushing = false; }
+}
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pushToDrive(); });
+
+// ===== SCELTA DEL RISULTATO GIUSTO =====
+function showPicker(query, cands, onPick, onSkip, skipLabel){
+  const m = document.getElementById('modal');
+  m.innerHTML = `<button class="close-x" id="closeX">&times;</button><div class="modal-title" style="font-size:1.1rem">Quale intendevi?</div><div class="notes-label" style="margin-top:4px">RISULTATI PER "${escapeHtml(query)}"</div>`
+    + cands.map((c,i)=>`<div class="pick-item" data-i="${i}">${c.cover ? `<img src="${c.cover}" alt="">` : '<div class="pick-noimg">?</div>'}<div><div class="pick-title">${escapeHtml(c.matchedTitle)}</div><div class="pick-meta">${escapeHtml(c.meta||'')}</div></div></div>`).join('')
+    + `<div class="modal-actions"><button id="pickSkip">${skipLabel}</button></div>`;
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('closeX').onclick = closeModal;
+  m.querySelectorAll('.pick-item').forEach(el => el.onclick = () => { closeModal(); onPick(cands[+el.dataset.i]); });
+  document.getElementById('pickSkip').onclick = () => { closeModal(); onSkip(); };
+}
+
+// ===== STATISTICHE =====
+function openStats(){
+  const T = ['anime','manga','tvshow'], L = {anime:'Anime', manga:'Manga', tvshow:'Serie TV'};
+  const rated = items.filter(i => i.rating > 0), yr = new Date().getFullYear();
+  const avg = a => a.length ? (a.reduce((s,i)=>s+i.rating,0)/a.length).toFixed(1) : '–';
+  const dist = [5,4,3,2,1].map(n => rated.filter(i => i.rating === n).length), mx = Math.max(1, ...dist);
+  const box = (n,l) => `<div class="stat-box"><div class="stat-num">${n}</div><div class="stat-lbl">${l}</div></div>`;
+  document.getElementById('modal').innerHTML = `<button class="close-x" id="closeX">&times;</button><div class="modal-title">Le tue statistiche</div>
+    <div class="stat-grid">${T.map(t => box(items.filter(i=>i.type===t).length, L[t])).join('')}</div>
+    <div class="stat-grid">${box(items.length,'Totale')}${box(items.filter(i=>i.inProgress).length,'In corso')}${box(items.filter(i=>new Date(i.addedAt).getFullYear()===yr).length,'Aggiunti '+yr)}</div>
+    <div class="notes-label">VOTO MEDIO</div><div class="stat-grid">${T.map(t => box(avg(rated.filter(i=>i.type===t)), L[t])).join('')}</div>
+    <div class="notes-label">VOTI (${rated.length} valutati · ${items.length-rated.length} senza voto)</div>
+    ${dist.map((c,k)=>`<div class="bar-row"><span class="stars">${5-k}★</span><div class="bar"><i style="width:${c/mx*100}%"></i></div><span>${c}</span></div>`).join('')}`;
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('closeX').onclick = closeModal;
+}
+document.getElementById('statsBtn').addEventListener('click', openStats);
+
+// ===== TEMA + PETALI =====
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️' : '🌙';
+  document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#15142b' : '#f2d7ca';
+}
+document.getElementById('themeBtn').addEventListener('click', ()=>{ const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('otakulog_theme', t); applyTheme(t); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => { if(!localStorage.getItem('otakulog_theme')) applyTheme(e.matches ? 'dark' : 'light'); });
+applyTheme(document.documentElement.dataset.theme || 'light');
+(function(){ const c = document.getElementById('petals'); for(let i=0;i<12;i++){ const p = document.createElement('i'); p.className = 'petal'; const z = 6+Math.random()*7; p.style.cssText = `left:${Math.random()*100}%;width:${z}px;height:${z*.8}px;animation-duration:${14+Math.random()*12}s;animation-delay:-${Math.random()*20}s;opacity:${.35+Math.random()*.4}`; c.appendChild(p); } })();
+
+// ===== ESPORTA / IMPORTA (l'import UNISCE, non sostituisce) =====
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([serializeState()], {type:'application/json'}));
+  a.download = 'mypersonallist_backup.json'; a.click(); URL.revokeObjectURL(a.href); showToast('Backup scaricato');
+});
+document.getElementById('importBtn').addEventListener('click', ()=> document.getElementById('fileInput').click());
+document.getElementById('fileInput').addEventListener('change', async (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  try{ const n = mergeInto(parseState(await f.text())); persistLocal(); render(); pushToDrive(); showToast(n ? `Backup unito: ${n} titoli nuovi` : 'Backup già presente: nessuna novità'); }
+  catch(err){ showToast('File non valido'); }
   e.target.value = '';
 });
 
